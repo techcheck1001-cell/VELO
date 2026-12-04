@@ -1,0 +1,6 @@
+node_modules/
+.vega/
+build/
+dist/
+coverage/
+*.log
