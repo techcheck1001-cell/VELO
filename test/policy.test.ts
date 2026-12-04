@@ -19,6 +19,7 @@ describe('hosted navigation', () => {
     'https://web.stremio.com\\@other.test/',
     'https://web.stremio.com/\n',
     'file:///pkg/',
+    // eslint-disable-next-line no-script-url -- an explicitly denied test input
     'javascript:alert(1)',
     'about:blank',
     'https://stremio.com/',

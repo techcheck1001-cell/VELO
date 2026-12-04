@@ -12,6 +12,7 @@ it('opens the hosted page with scoped storage and user-visible loading', () => {
   const ui = render(<App />);
   const browser = ui.getByTestId('browser');
   expect(browser.props.source.uri).toBe(HOME_URL);
+  expect(browser.props.allowSystemKeyEvents).toBe(true);
   expect(browser.props.domStorageEnabled).toBe(true);
   expect(browser.props.thirdPartyCookiesEnabled).toBe(false);
   expect(browser.props.mixedContentMode).toBe('never');

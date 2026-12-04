@@ -99,7 +99,7 @@ function Browser({clip, menu}: {clip: boolean; menu: () => void}) {
         mixedContentMode="never"
         allowsDefaultMediaControl
         mediaPlaybackRequiresUserAction={false}
-        allowSystemKeyEvents={status === 'ready'}
+        allowSystemKeyEvents
         injectedJavaScriptBeforeContentLoaded={tvPage}
         onLoadStart={() => update('loading')}
         onLoad={() => update('ready')}

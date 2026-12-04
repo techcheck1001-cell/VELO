@@ -1,0 +1,6 @@
+tar: ./linux-setup/linux-setup.sh: Cannot change ownership to uid 91064, gid 100: Invalid argument
+./setup.sh
+tar: ./linux-setup: Cannot change ownership to uid 91064, gid 100: Invalid argument
+tar: ./setup.sh: Cannot change ownership to uid 91064, gid 100: Invalid argument
+tar: .: Cannot change ownership to uid 91064, gid 100: Invalid argument
+tar: Exiting with failure status due to previous errors

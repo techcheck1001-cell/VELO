@@ -17,7 +17,7 @@ export const tvPage = `
       if (event.repeat) return;
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       else if (editing(current)) current.blur();
-      else if (!location.hash || /^#\\/?(?:\\?.*)?$/.test(location.hash)) notify('menu');
+      else if (['', '#', '#/', '#/board', '#/intro'].includes(location.hash.split('?')[0])) notify('menu');
       else if (history.length > 1) history.back();
       else location.replace('https://web.stremio.com/');
       return;

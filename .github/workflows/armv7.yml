@@ -1,0 +1,69 @@
+name: VELO ARMv7 release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - 'scripts/**'
+      - '.github/workflows/armv7.yml'
+      - '*.json'
+      - '*.js'
+      - '*.toml'
+      - '.nvmrc'
+      - '.eslintrc'
+permissions:
+  contents: read
+concurrency:
+  group: armv7-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      SKIP_VVD_INSTALL: 'true'
+      NONINTERACTIVE: 'true'
+      VEGA_SDK_VERSION: 2.0.15159
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install SDK and check available resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h .
+          free -h
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential curl jq lz4
+          curl --fail --silent --show-error --location --retry 2 \
+            https://sdk-installer.vega.labcollab.net/get_vvm.sh -o "$RUNNER_TEMP/get_vvm.sh"
+          echo "817e9d4d6fcee9a48abd9cb292eb5844299b41f8759134b8e64dea69a929186c  $RUNNER_TEMP/get_vvm.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/get_vvm.sh"
+      - name: Verify, test and compile
+        shell: bash
+        run: |
+          set -eo pipefail
+          source ~/vega/env
+          bash scripts/build.sh 2>&1 | tee "$RUNNER_TEMP/velo-build.log"
+      - name: Upload validated release
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: VELO-armv7-${{ github.sha }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: build-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/velo-build.log
+          if-no-files-found: ignore
+          retention-days: 7

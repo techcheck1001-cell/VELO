@@ -6,6 +6,8 @@ export const HOME_SOURCE = {uri: HOME_URL};
 export function isHostedPage(url: string): boolean {
   return (
     /^https:\/\/web\.stremio\.com(?::443)?\//i.test(url) &&
+    // Reject control bytes before Chromium normalizes the requested URL.
+    // eslint-disable-next-line no-control-regex
     !/[\u0000-\u0020\u007f\\]/.test(url)
   );
 }
