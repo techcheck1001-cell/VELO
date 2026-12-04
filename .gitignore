@@ -4,3 +4,6 @@ build/
 dist/
 coverage/
 *.log
+buildinfo.json
+artifacts/
+.tmp/
