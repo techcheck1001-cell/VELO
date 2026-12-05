@@ -1,0 +1,52 @@
+build/armv7-release/velo_armv7.vpkg
+{
+  "title": "Basic UI React Native Application for project velo",
+  "id": "org.velo.tv",
+  "version": "0.1.0",
+  "build_number": 1,
+  "size": 1121361,
+  "os_version_registry": {
+    "contract_package_version": "1.0.4482.0",
+    "os_versions": [
+      "1.2",
+      "2.0"
+    ]
+  }
+}
+assets/kepler-sdk-version
+meta-info/signature/digest
+assets/asset-index.bin
+bundle/index.bundle
+bundle/index.hermes.bundle
+assets/raw/keplerscript-app-config.json
+bundle/assets/app.json
+meta-info/build-info.json
+meta-info/signature/digest.json
+bundle/assets/src/assets/background.png
+bundle/assets/src/assets/debug.png
+bundle/assets/src/assets/get-started.png
+bundle/assets/src/assets/home.png
+bundle/assets/src/assets/learn-more.png
+bundle/assets/src/assets/vega.png
+meta-info/signature/digest.json.sig
+meta-info/signature/digest.sig
+manifest.tomlExtract and print the contents of a given file to stdout. The entry will be saved if a destination path is provided
+
+Usage: vpt dump [OPTIONS] <PACKAGE> <ENTRY>
+
+Arguments:
+  <PACKAGE>  Path to the vpkg
+  <ENTRY>    Path to the entry inside vpkg
+
+Options:
+  -d, --dest-path <DEST_PATH>  Destination path
+      --trace <TRACE>          Set the minimum tracing level [default: off] [possible values: off, error, warn, info, debug, trace]
+  -h, --help                   Print help
+warning: found 'meta-info/' directory in the sources, skipping as it will be regenerated.
+manifest.toml:27:6 info: [wants.module.id] Kepler module dependency '/com.amazon.kepler.net.net_manager@INetManager' MAY require the privilege 'com.amazon.wifi.privilege.wifi-scan' to function, but the privilege is not requested in the manifest. Ensure that you request the appropriate privileges for the APIs that you use. Disregard this warning if you do not need this privilege
+  help: This privilege is required to scan wifi and get scan results. For further information, see: https://developer.amazon.com/docs/kepler-native-development/KeplerNetworkManagerInterface.html
+manifest.toml:27:6 info: [wants.module.id] Kepler module dependency '/com.amazon.kepler.net.net_manager@INetManager' MAY require the privilege 'com.amazon.network.privilege.net-admin' to function, but the privilege is not requested in the manifest. Ensure that you request the appropriate privileges for the APIs that you use. Disregard this warning if you do not need this privilege
+  help: This privilege is required to configure network/wifi. For further information, see: https://developer.amazon.com/docs/kepler-native-development/KeplerNetworkManagerInterface.html
+
+done.
+ddabbd0145e0ae8133049e98072124fa03b71eb75e59eb61fc45654a824b0265  build/armv7-release/velo_armv7.vpkg

@@ -1,0 +1,37 @@
+# VELO 0.1.0 release status
+
+The build ran December 3, 2026, local cloud session time. Package validation and the download bundle were rechecked December 5. The release was compiled from clean checkout `42a3927` with the official SDK in Ubuntu 22.04. Subsequent documentation commits record its evidence.
+
+| Milestone | Result | Evidence |
+|---|---|---|
+| SDK setup and official Hello World | PASS | SDK 2.0.15159 and CLI 1.4.10. ARMv7 Release template built and passed VPT. [Template verification](evidence/baseline-package.txt) |
+| VELO source checks | PASS | TypeScript, ESLint and Vega doctor passed. WebView and React Native system dependencies resolve for OS 2.0. |
+| Automated tests | PASS | 23 tests in two suites. Navigation allowlist, scoped browser settings, loading, failure, timeout, retry and bridge handling. Directional focus, Select, text caret and root Back worked on a desktop Chromium test page. |
+| VELO ARMv7 Release | PASS | SDK compiled ARMv7 Release. VPT validated `org.velo.tv` / `org.velo.tv.main`, OS 2.0 and the WebView system module. The archive contains the Hermes bundle and SDK digest signature. [Build and checks](evidence/clean-build.txt) |
+| Authorized media fixture on desktop | PASS | The downloaded W3C clip played, paused, sought and entered fullscreen in Chromium with local range responses. [Desktop fixture check](evidence/desktop-fixture.txt) |
+| Hosted media playback on desktop | BLOCKED | Hosted page returned 200. A hosted script returned HTTP 403 in the cloud browser network and the rendered page did not reach playback. [Desktop evidence](evidence/desktop-hosted.txt) |
+| Advisory scan | FAIL | npm audit reported one moderate underlying glob advisory, propagated to 20 packages. It reported no proposed fix and zero high or critical findings. This concerns the npm build dependency tree. [Registry result](evidence/npm-audit.json) |
+| GitHub Actions | NOT TESTED | Validated YAML and ran the build script locally in Ubuntu. No GitHub repository destination has been selected. |
+| Vega Virtual Device | BLOCKED | /dev/kvm is absent. |
+| Fire TV Stick HD | NOT TESTED | Device unavailable. Installability, account handling, runtime navigation and media playback must be tested on the target. |
+
+**Release** `velo-tv_armv7.vpkg`. SHA-256 `f671a75c81b78651bd5e14842a2d4a53413232f82d3d271936d92663393cf799`. [Checksum file](evidence/SHA256SUMS)
+
+## Development ledger
+
+| Step | Commands actually executed and outcome |
+|---|---|
+| Research and tooling | Fetched the referenced Amazon developer pages and GitHub repository metadata and file contents using curl. Parsed both community manifests with Python tomllib and checked the versions in their npm lockfiles. Ran `npx -y @amazon-devices/amazon-devices-buildertools-mcp@1.0.22 init-context --agent codex --force` in a fresh build container after checking for preexisting configuration. The tool installed steering and official skills. The optional community clone failed TLS certificate verification. The active conversation tool list lacks the installed MCP integration. |
+| SDK and baseline | Pulled and started `ubuntu:22.04` in rootless Docker. Downloaded the official CLI and verified its checksum from Amazon's metadata. Ran `vega sdk list-remote`. The first `vega sdk install 2.0.15159 --non-interactive` failed because tar could not restore an unmapped archive UID. Retried with `TAR_OPTIONS=--no-same-owner` and `SKIP_VVD_INSTALL=true`. Verified with `vega -v --json`. Ran the two `vega project generate` commands below. The first baseline bundling attempt used the embedded CLI before SDK registration and stopped after Hermes generation. The retry used the version-manager CLI and built the package. |
+| Implementation and tests | Adapted the Amazon WebView template. Ran `vega project update-manifest --os-min 2.0 --os-version 2.0`, `vega project install --fix`, `npm install` to generate the lockfile and `npm ci` to verify it. Ran doctor, typecheck, lint and Jest. Replaced the SDK's interface-only Jest runtime with the React Native test preset while mocking the Vega WebView. Inspected the installed WebView's implementation and configured Back handling at mount. |
+| Release | Cloned the source locally and ran `bash scripts/build.sh`. Ran `vega exec vpt validate`, `vpt info`, `vpt show-contents` and `vpt dump` via the SDK in validation. Ran `sha256sum -c SHA256SUMS` on the staged artifact. Checked the workflow YAML with PyYAML, scripts with `bash -n`, and ran `npm audit --omit=dev --json`. Used ffprobe on the authorized fixture. |
+
+```sh
+vega project generate --template helloWorld --name velo --packageId org.velo.tv --outputDir /work/baseline
+vega project generate --template vegaWebview --name velo --packageId org.velo.tv --outputDir /work/webshell
+vega project doctor
+./node_modules/.bin/react-native build-vega --build-type Release --target armv7
+bash scripts/build.sh
+```
+
+The next milestone is physical installation and the authorized H.264/AAC play, pause, seek and fullscreen sequence. Follow [the installation guide](INSTALLATION.md) and record outcomes in the [test matrix](TEST_PLAN.md).

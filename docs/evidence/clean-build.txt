@@ -1,0 +1,184 @@
+{
+  "status": "success",
+  "sdkVersion": "2.0.15159",
+  "sdkPath": "/root/vega/sdk/vega-sdk/main/2.0.15159",
+  "vegaCLIVersion": "1.4.10",
+  "sdkInstalled": true
+}
+🔧 Fixed package.json for OS Version 2.0 + RN 0.83
+
+Packages:
+  ✓ @amazon-devices/react-native-kepler@4.0.0+rn0.83.0 (current)
+  ✓ @amazon-devices/webview@4.0.5 (current)
+
+OS-version compatibility (resolved for this OS range):
+  • @amazon-devices/react-native-kepler: needs 4.0.0, wants <=4.0.0 (package.json range ~4.0.0 (>=4.0.0 <4.1.0); later 4.0.x patches are allowed)
+  • @amazon-devices/webview: needs 4.0.5, wants <=4.0.5 (package.json range ~4.0.0 (>=4.0.0 <4.1.0); later 4.0.x patches are allowed)
+
+💡 Next steps:
+  • npm install / yarn install — Install the updated dependencies with your package manager
+  • npx react-native build-vega
+  • vega project doctor — Validate OS version compatibility
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated @babel/plugin-proposal-optional-catch-binding@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-catch-binding instead.
+npm warn deprecated @babel/plugin-proposal-numeric-separator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead.
+npm warn deprecated @babel/plugin-proposal-nullish-coalescing-operator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-nullish-coalescing-operator instead.
+npm warn deprecated @babel/plugin-proposal-class-properties@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead.
+npm warn deprecated rimraf@2.6.3: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated @babel/plugin-proposal-optional-chaining@7.21.0: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-chaining instead.
+npm warn deprecated @babel/plugin-proposal-async-generator-functions@7.20.7: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-async-generator-functions instead.
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+npm warn deprecated @babel/plugin-proposal-object-rest-spread@7.20.7: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-object-rest-spread instead.
+npm warn deprecated metro-react-native-babel-preset@0.76.9: Use @react-native/babel-preset instead
+npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 1096 packages in 17s
+🩺 Project Doctor
+
+  ✅ SDK manifest: 2 OS versions, 2 RN versions
+  ✅ OS versions valid: min=2.0, target=2.0
+  ✅ os.min ≤ os.target: 2.0 ≤ 2.0
+  ✅ Dependencies: All 2 packages match manifest
+  ✅ needs.feature valid: All feature IDs known
+  ✅ Deprecated APIs: None
+  ✅ Scoped deps in profile: All scoped deps are known system packages (or app-bundled majors the SDK does not manage)
+  ✅ OS version lint: No OS version issues
+  ✅ OS-version compatibility valid: Valid
+  ✅ Transitive managed deps: No transitive managed deps or all direct
+
+✅ All critical checks passed.
+
+> velo-tv@0.1.0 typecheck
+> tsc --noEmit
+
+
+> velo-tv@0.1.0 lint
+> eslint src test --ext .ts,.tsx --max-warnings 0
+
+
+> velo-tv@0.1.0 test
+> jest --runInBand
+
+PASS test/App.test.tsx
+PASS test/policy.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        3.106 s
+Ran all test suites.
+
+> velo-tv@0.1.0 build
+> react-native build-vega --build-type Release --target armv7
+
+- Awaiting resources
+info Building bundle artifacts for index.js
+[SYSTEM_BUNDLE] Creating app bundle config with globalPrefix: (none)
+info Building split bundle for index.js
+
+                        ▒▒▓▓▓▓▒▒
+                     ▒▓▓▓▒▒░░▒▒▓▓▓▒
+                  ▒▓▓▓▓░░░▒▒▒▒░░░▓▓▓▓▒
+                 ▓▓▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▓▓
+                 ▓▓░░░░░▒▓▓▓▓▓▓▒░░░░░▓▓
+                 ▓▓░░▓▓▒░░░▒▒░░░▒▓▒░░▓▓
+                 ▓▓░░▓▓▓▓▓▒▒▒▒▓▓▓▓▒░░▓▓
+                 ▓▓░░▓▓▓▓▓▓▓▓▓▓▓▓▓▒░░▓▓
+                 ▓▓▒░░▒▒▓▓▓▓▓▓▓▓▒░░░▒▓▓
+                  ▒▓▓▓▒░░░▒▓▓▒░░░▒▓▓▓▒
+                     ▒▓▓▓▒░░░░▒▓▓▓▒
+                        ▒▒▓▓▓▓▒▒
+
+
+                Welcome to Metro v0.83.8
+              Fast - Scalable - Integrated
+
+
+Getting Dependencies from System Modules: /work/release-check/node_modules/@amazon-devices/react-native-kepler/SystemModules/amzn__react-native-kepler-4.modules.txt
+Getting Dependencies from System Modules: /work/release-check/node_modules/@amazon-devices/webview/SystemModules/amzn__webview-4.modules.txt
+LOG:Writing bundle output to: /work/release-check/build/lib/rn-bundles/Release/index.bundle
+LOG:Writing sourcemap output to: /work/release-check/build/debugging/Release/srcmap/index.bundle.map
+LOG:Done writing bundle output
+LOG:Done writing sourcemap output
+info Completed building JS bundle and sourcemap for index.js
+info Completed processing debugging files for index.js
+info Completed building Hermes bundle for index.js
+info Initiating native artifacts build for Vega platform
+
+🔍 Build Configuration
+───────────────────────────────────────
+OS configuration resolved from package.json: ["vega"]
+Targets resolved from command line: ["armv7"]
+🔧 Resolved OS-version compatibility for 2 managed dependencies
+Module contract: 2 dependency needs, 0 wants (written to app staging via kepler-library-manifest.json).
+validating '/work/release-check/manifest.kepler-validation-6890-c48c471124b8ee7358b84633.toml' ...
+analyzing manifest.toml ...
+manifest.toml is valid
+manifest validation found 0 errors
+manifest.toml:3:1 info: [package.icon] Icon is not defined in the manifest. System default will be used.
+  help: Define icon to help users recognize your application
+
+done.
+
+🔨 Build Plan (1 target)
+───────────────────────────────────────
+  Release: armv7
+
+🔍 Build Parallelization
+───────────────────────────────────────
+Parallelizing 1 total requests:
+  - Known targets and buildTypes: armv7 for Release
+Running at most 1 threads in parallel
+
+[native-build] Could not compare package-lock.json, continuing to autolink
+[native-build] Perform autolinking on 1 qualified npm packages
+[native-build] cp: no such file or directory: /work/release-check/build/lib/rn-bundles/Release/assets/*
+[native-build] 2026-12-04T01:42:41.904775Z  INFO amzn_kepler_manifest_module_remapper: Checking manifest at: /work/release-check/build/private/vega/armv7/Release/manifest.toml
+[native-build] 2026-12-04T01:42:41.907865Z  INFO amzn_kepler_manifest_module_remapper::modify: Found dependencies to add to the manifest:
+[native-build] 	wants: []
+[native-build] 	needs: ["/com.amazon.kepler.keplerscript_4@IKeplerScript_0", "/com.amazon.kepler.runtime.react_native_kepler_4@IReactNativeKepler_0", "/com.amazon.kepler.webview_4@IWebview_4"]
+[native-build] 2026-12-04T01:42:41.907915Z  INFO amzn_kepler_manifest_module_remapper: Writing new manifest to: /work/release-check/build/private/vega/armv7/Release/manifest.toml
+[native-build] 2026-12-04T01:42:41.908280Z  INFO amzn_kepler_manifest_module_remapper: Manifest remapping complete
+[native-build] Calling vpt with args pack /work/release-check/build/private/vega/armv7/Release -n velo-tv_armv7 -d /work/release-check/build/private/kepler/velo-tv/0.1/vega/armv7/Release --validate
+[native-build] creating vpkg ...
+[native-build] analyzing manifest.toml ...
+[native-build] manifest.toml is valid
+[native-build] manifest validation found 0 errors
+[native-build] manifest.toml:3:1 info: [package.icon] Icon is not defined in the manifest. System default will be used.
+[native-build]   help: Define icon to help users recognize your application
+[native-build]
+[native-build] staging package artifacts ...
+[native-build] generating meta-info ...
+[native-build] archiving ...
+[native-build] created: /work/release-check/build/private/kepler/velo-tv/0.1/vega/armv7/Release/velo-tv_armv7.vpkg
+[native-build] done.
+[native-build] {
+[native-build]   "title": "VELO",
+[native-build]   "id": "org.velo.tv",
+[native-build]   "version": "0.1.0",
+[native-build]   "build_number": 1,
+[native-build]   "size": 90742,
+[native-build]   "os_version_registry": {
+[native-build]     "contract_package_version": "1.0.4482.0",
+[native-build]     "os_versions": [
+[native-build]       "1.2",
+[native-build]       "2.0"
+[native-build]     ]
+[native-build]   }
+[native-build] }
+[native-build] vega vtbuild exited with code 0
+info build-vega completed
+validating 'build/armv7-release/velo-tv_armv7.vpkg' ...
+analyzing manifest.toml ...
+manifest.toml is valid
+manifest validation found 0 errors
+manifest.toml:3:1 info: [package.icon] Icon is not defined in the manifest. System default will be used.
+  help: Define icon to help users recognize your application
+
+warning: found 'meta-info/' directory in the sources, skipping as it will be regenerated.
+done.
+true
+velo-tv_armv7.vpkg: OK
