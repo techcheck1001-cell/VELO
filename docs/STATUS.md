@@ -35,3 +35,14 @@ bash scripts/build.sh
 ```
 
 The next milestone is physical installation and the authorized H.264/AAC play, pause, seek and fullscreen sequence. Follow [the installation guide](INSTALLATION.md) and record outcomes in the [test matrix](TEST_PLAN.md).
+
+## Repeat builds without hardware • December 5
+
+Rebuilt twice with the pinned SDK, offline npm cache and `bash scripts/build.sh`. Both builds passed all 23 tests, project doctor and VPT validation. Re-cloning the delivered Git bundle into a different directory changed five generated module identifiers. Mapping those identifiers made the JavaScript bundle text identical. Rebuilding at the original path reproduced the JavaScript, Hermes bytecode, manifest and assets byte for byte. Comparing VPT-unpacked contents showed differences only under `meta-info/signature/` for the same-path build. Tar headers also carry build timestamps. The full package hash is specific to each build.
+
+| SHA-256 scope | Value |
+|---|---|
+| Downloadable original package | `f671a75c81b78651bd5e14842a2d4a53413232f82d3d271936d92663393cf799` |
+| Different-path repeat package | `735e6db32c28a49b45a02a4e5d96a4c30c2cc10c76bb4c328f28d0117f1c7293` |
+| Same-path repeat package | `400ac9821f20e12b46aade362ad6c334355eff7d290176b89e9766f61667038c` |
+| Hermes payload in original and same-path repeat | `c6567c2efea1fe59803595c8dcdf218b22f0733b3b4c9b90c57b0fc58d69a7fd` |
