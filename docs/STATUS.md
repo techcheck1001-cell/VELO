@@ -46,3 +46,11 @@ Rebuilt twice with the pinned SDK, offline npm cache and `bash scripts/build.sh`
 | Different-path repeat package | `735e6db32c28a49b45a02a4e5d96a4c30c2cc10c76bb4c328f28d0117f1c7293` |
 | Same-path repeat package | `400ac9821f20e12b46aade362ad6c334355eff7d290176b89e9766f61667038c` |
 | Hermes payload in original and same-path repeat | `c6567c2efea1fe59803595c8dcdf218b22f0733b3b4c9b90c57b0fc58d69a7fd` |
+
+## Virtual device launch attempt • December 5
+
+Built the Linux virtual-device target from the saved source using `react-native build-vega --build-type Release --target x86_64`. Amazon VPT validated the package. SHA-256 `6e5e06577e79a014d1e48f8ee733e26b18d66656664d92c450c6ef222a8c717f`.
+
+Attempted `vega virtual-device start --no-gui --no-gl-accel --timeout 30`. The CLI reported that it could not find the virtual device at the SDK's vvd/images/tv path. The compile-only installation skipped that image. The outer Linux environment also lacks /dev/kvm and exposes neither vmx nor svm CPU flags. No virtual device booted and `vega device list` returned “No devices found.” Disabling OpenGL acceleration changes the graphics path. Amazon documents KVM as a Linux host requirement. [Amazon VVD troubleshooting](https://developer.amazon.com/docs/vega/2.0/kvd-issues)
+
+A separate manual GitHub Actions workflow, **Vega virtual device launch**, requests the virtual image, checks host KVM access, builds x86_64, boots the device, installs VELO and checks the running-app list. Workflow syntax and CLI arguments were checked locally. A hosted run requires an authorized repository. A successful process check would establish launch only. Navigation, sign-in and playback need separate observations.

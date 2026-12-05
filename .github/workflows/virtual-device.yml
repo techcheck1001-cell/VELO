@@ -1,0 +1,58 @@
+name: Vega virtual device launch
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      NONINTERACTIVE: 'true'
+      SKIP_VVD_INSTALL: 'false'
+      VEGA_SDK_VERSION: 2.0.15159
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check host virtualization
+        run: |
+          df -h .
+          test -c /dev/kvm
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          python3 - <<'PY'
+          import fcntl, os
+          with os.fdopen(os.open('/dev/kvm', os.O_RDWR), 'rb', buffering=0) as kvm:
+              version = fcntl.ioctl(kvm, 0xAE00)  # KVM_GET_API_VERSION
+              print('KVM API version', version)
+              assert version == 12
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install SDK and virtual device image
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y build-essential curl jq lz4
+          curl -fsSL --retry 2 https://sdk-installer.vega.labcollab.net/get_vvm.sh -o "$RUNNER_TEMP/get_vvm.sh"
+          echo "817e9d4d6fcee9a48abd9cb292eb5844299b41f8759134b8e64dea69a929186c  $RUNNER_TEMP/get_vvm.sh" | sha256sum -c -
+          bash "$RUNNER_TEMP/get_vvm.sh"
+      - name: Build and launch VELO in the emulator
+        shell: bash
+        run: |
+          set -eo pipefail
+          source ~/vega/env
+          vega -v --json | jq -e '.sdkInstalled and (.sdkVersion | endswith("2.0.15159"))'
+          vega project install --fix
+          npm ci --no-audit --no-fund
+          vega project doctor
+          ./node_modules/.bin/react-native build-vega --build-type Release --target x86_64
+          package=build/x86_64-release/velo-tv_x86_64.vpkg
+          vega exec vpt validate "$package"
+          trap 'vega virtual-device stop || true' EXIT
+          vega virtual-device start --no-gui --no-gl-accel --timeout 240
+          vega run-app "$package" org.velo.tv.main -d VirtualDevice
+          sleep 10
+          vega device running-apps -d VirtualDevice | tee "$RUNNER_TEMP/velo-running.txt"
+          grep -F 'org.velo.tv.main' "$RUNNER_TEMP/velo-running.txt"
