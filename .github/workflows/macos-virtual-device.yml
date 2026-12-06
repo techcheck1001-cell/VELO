@@ -1,0 +1,15 @@
+name: Apple Silicon Vega host check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check whether the hosted runner can start a Vega virtual device
+        run: bash scripts/test-virtual-device.sh --check-host
