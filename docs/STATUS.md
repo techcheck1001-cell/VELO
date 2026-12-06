@@ -1,4 +1,6 @@
-# VELO 0.1.0 release status
+# VELO release status
+
+## VELO 0.1.0
 
 The build ran December 3, 2026, local cloud session time. Package validation and the download bundle were rechecked December 5. The release was compiled from clean checkout `42a3927` with the official SDK in Ubuntu 22.04. Subsequent documentation commits record its evidence.
 
@@ -62,3 +64,12 @@ A separate manual GitHub Actions workflow, **Vega virtual device launch**, reque
 - **BLOCKED, Linux Vega runtime.** Dispatched `gh workflow run virtual-device.yml`. The official SDK compiled and validated x86_64. The VVD reported “Virtual device ready.” Running `vega run-app build/x86_64-release/velo-tv_x86_64.vpkg org.velo.tv.main -d VirtualDevice` returned exit 254 during installation. The missing module was `/com.amazon.kepler.webview_4@IWebview_4`. App launch, remote interaction, sign-in and playback inside Vega remain unverified. [VVD job](https://github.com/techcheck1001-cell/VELO/actions/runs/47659731299)
 - **PASS, aarch64 packaging.** Cross-built the Apple Silicon VVD target using `react-native build-vega --build-type Release --target aarch64`. Amazon VPT validated the package. SHA-256 `d967d76105ca64a8b3b8c90008fb664feba111ede648d89cc713d6075cff60a3`. [Package and checksums](../downloads/0.1.0)
 - **Next virtual test.** Boot an Apple Silicon Mac VVD, install the aarch64 build, open the VELO menu with Back and play the trailer using virtual remote input. Use the physical AFTCL001 later for decoder, remote and performance acceptance. [Mac commands](BUILD.md) · [Test matrix](TEST_PLAN.md)
+
+## VELO 0.1.1 • Remote focus fixes
+
+The navigation script now installs the key handler during early injection and waits for the document root before adding its focus style. Directional navigation skips controls with zero opacity, including the hosted page's invisible file-drop input.
+
+- **PASS, local Chromium regression.** Injected the production script with Playwright before the DOM existed. Verified the focus outline, directional movement past a transparent input, Select, text caret movement and Back to the VELO menu bridge.
+- **PASS, hosted Chrome.** Injected VELO’s script before the DOM existed, navigated from Board to Search, selected controls, moved the search caret, left text editing and received the VELO menu bridge signal on root Back. The same run played the authorized Sintel trailer, paused, sought and entered fullscreen. [Hosted verification](https://github.com/techcheck1001-cell/VELO/actions/runs/47661495467)
+- **PASS, native packages.** Ran TypeScript, ESLint and Jest (23 of 23), then built both release targets and ran Amazon VPT validation. The ARMv7 package uses version 0.1.1, build 2, and is intended for Fire TV Stick HD (2026) with Vega OS 2.0. The aarch64 package is for the Apple Silicon virtual device. [Packages and checksums](../downloads/0.1.1)
+- **BLOCKED, Vega runtime.** The Amazon Linux registry lists 2.0.15159 as the latest stable SDK. Its Linux VVD booted and reported a missing WebView 4 module. Amazon's cloud Live Device Interaction documentation describes APK sideloading, and Amazon support confirmed that the service lacks VPKG support. A supported Apple Silicon host or compatible physical device is still needed to check the actual Vega WebView, account handling and remote input. [Amazon VVD guidance](https://developer.amazon.com/docs/vega/2.0/kvd-issues) · [Live Device Interaction documentation](https://developer.amazon.com/docs/app-testing/live-device-interaction-virtual) · [Amazon support response](https://community.amazondeveloper.com/t/can-t-we-test-vega-apps-on-appstore-quality-center/28258)
