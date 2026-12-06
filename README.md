@@ -2,6 +2,7 @@
 
 VELO is an experimental React Native for Vega wrapper for hosted Stremio Web, built for the 32-bit Fire TV Stick HD (2026) on Vega OS 2.0. The release package was built with the official SDK and validated with Amazon's packaging tool. Device installation, authentication, remote navigation and playback remain pending on the Fire TV Stick.
 
+- [Download the ARMv7 test package](https://raw.githubusercontent.com/techcheck1001-cell/VELO/010f314/downloads/0.1.0/velo-tv_armv7.vpkg) · [SHA-256 checksum](downloads/0.1.0/SHA256SUMS)
 - [Build and CI](docs/BUILD.md)
 - [Developer Mode and installation](docs/INSTALLATION.md)
 - [Test matrix and physical-device checklist](docs/TEST_PLAN.md)

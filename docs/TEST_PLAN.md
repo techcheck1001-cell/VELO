@@ -7,7 +7,7 @@ Record package SHA-256, SDK, OS build, hardware model, display mode, network and
 | 1 — Static | npm ci, typecheck, lint, parse TOML, project doctor and VPT validation | Exit codes, identity and required services. Review cleartext, storage, callbacks, explicit destinations, telemetry and installed dependency advisories. |
 | 2 — Automated | npm test | First-party URL rules, loading/error/retry, main-frame distinction, bridge allowlist and fixed media fixture. Mocked components cannot verify Chromium or the OS. |
 | 3 — Compile | Build ARMv7 Release, inspect VPT metadata and contents, validate and checksum | Expected package/component, correct arch and executable bundle. Record package size, hash and SDK output. |
-| 4 — VVD | On a supported host, build the matching virtual architecture, launch, repeat navigation, site-load, playback and network-retry checks | Record virtual architecture and OS. This session lacks /dev/kvm. |
+| 4 — VVD | On a supported host, build the matching virtual architecture, launch, repeat navigation, site-load, playback and network-retry checks | Record virtual architecture and OS. The Linux VVD booted on GitHub but lacked the WebView 4 system module. The Apple Silicon VVD test is pending. |
 | 5 — Hardware | Install the exact ARMv7 checksum using INSTALLATION.md | Complete each operation below on AFTCL001. |
 
 ### Physical acceptance record

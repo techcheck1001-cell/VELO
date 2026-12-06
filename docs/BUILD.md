@@ -27,6 +27,20 @@ The script verifies toolchain versions, runs `vega project install --fix`, uses 
 
 ## GitHub Actions
 
-Use the **VELO ARMv7 release** workflow after establishing an authorized repository destination. It runs on manual dispatch and relevant pushes to main. It uses a standard Ubuntu 22.04 runner label, pinned action revisions, a lockfile-based npm cache, read-only repository permissions and a 60-minute job timeout. The package, checksum and diagnostics are downloadable from the run for seven days.
+Use the **VELO ARMv7 release** workflow. It runs on manual dispatch and relevant pushes to main. It uses a standard Ubuntu 22.04 runner label, pinned action revisions, a lockfile-based npm cache, read-only repository permissions and a 60-minute job timeout. The package, checksum and diagnostics are downloadable from the run for seven days.
 
-The workflow has a static YAML check and its build script passed from a clean checkout in Cloud Ubuntu. A GitHub-hosted job has yet to run. Check repository Actions allowance before enabling runs on a private repository. Amazon's CI guide describes availability for select partners. Confirm access from the intended runner if installation fails there. The cloud installation successfully downloaded the public SDK. [Amazon CI](https://developer.amazon.com/docs/vega/2.0/continuous-integration) · [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+The first [hosted ARMv7 build](https://github.com/techcheck1001-cell/VELO/actions/runs/47659763001) passed all 23 tests and validated the release package. Use the [versioned download](../downloads/0.1.0) for the original build and its matching checksum.
+
+The manual **Hosted trailer in desktop Chrome** workflow opens the same first-party player link as the VELO menu and injects the same TV navigation script. It starts with a fresh browser profile, checks video dimensions and duration, pauses, seeks and enters fullscreen. Its scope is the hosted web player in desktop Chrome. [First successful run](https://github.com/techcheck1001-cell/VELO/actions/runs/47659978638)
+
+Amazon identifies Apple Silicon Macs for virtual WebView testing. The [aarch64 virtual-device package](../downloads/0.1.0/velo-tv_aarch64.vpkg) and [checksum](../downloads/0.1.0/SHA256SUMS-aarch64) are ready. To run it on an Apple Silicon Mac with the SDK and VVD installed, use the last two commands below with the downloaded package path. To rebuild first, select the Node version in .nvmrc and run the whole sequence. Once VELO appears, press Back at home, choose the Sintel trailer and exercise the controls in the test matrix. GitHub documents a nested-virtualization limitation on its hosted arm64 macOS runners. [Amazon VVD guide](https://developer.amazon.com/docs/vega/2.0/kvd-issues) · [Running Vega apps](https://developer.amazon.com/docs/vega/2.0/run-apps) · [GitHub runner limitations](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#limitations-for-arm64-macos-runners)
+
+```sh
+source ~/vega/env
+vega project install --fix
+npm ci
+vega project doctor
+./node_modules/.bin/react-native build-vega --build-type Release --target aarch64
+vega virtual-device start
+vega run-app build/aarch64-release/velo-tv_aarch64.vpkg org.velo.tv.main -d VirtualDevice
+```
