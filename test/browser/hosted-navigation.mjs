@@ -9,6 +9,11 @@ try {
   page.on('pageerror', error => console.log('Page error:', error.message));
   await page.addInitScript(`
     window.veloMessages = [];
+    window.veloActivations = [];
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href]');
+      if (link) window.veloActivations.push(link.hash);
+    }, true);
     window.ReactNativeWebView = { postMessage: message => window.veloMessages.push(message) };
     ${tvPage}
   `);
@@ -28,17 +33,29 @@ try {
   await page.keyboard.press('ArrowDown');
   const first = await focus();
   console.log('Initial directional focus', first);
-  assert.notEqual(first.tag, 'BODY', 'The first direction should focus a control');
+  assert.equal(first.label, 'Board', 'The first direction should focus Board');
+  assert.ok(first.path, 'Board should be a same-page link');
   assert.equal(first.outline, '4px', 'The focused control should have the VELO outline');
   await page.keyboard.press('ArrowRight');
   const next = await focus();
   console.log('Focus after Right', next);
-  assert.notDeepEqual(next, first, 'Right should move focus to another control');
+  assert.equal(next.tag, 'INPUT', 'Right should move focus into Search');
+  assert.equal(next.outline, '4px');
+  await page.keyboard.insertText('ab');
   await page.keyboard.press('ArrowLeft');
-  assert.deepEqual(await focus(), first, 'Left should return to the first control');
+  assert.equal(await page.evaluate(() => document.activeElement.selectionStart), 1, 'Left should move the text caret');
+  await page.keyboard.press('Control+a');
+  await page.keyboard.press('Backspace');
+  await page.keyboard.press('Escape');
+  assert.notEqual((await focus()).tag, 'INPUT', 'Back should leave text editing');
+  assert.deepEqual(await page.evaluate(() => window.veloMessages), []);
+  await page.keyboard.press('ArrowDown');
+  assert.deepEqual(await focus(), first);
+  await page.keyboard.press('Enter');
+  assert.deepEqual(await page.evaluate(() => window.veloActivations), [first.path], 'Select should activate Board once');
   await page.keyboard.press('Escape');
   assert.deepEqual(await page.evaluate(() => window.veloMessages), ['menu']);
-  console.log('PASS initial focus, directional movement, visible focus and root Back on the hosted page');
+  console.log('PASS directional focus, Select, search caret, Back from editing and root Back on the hosted page');
 } finally {
   await browser.close();
 }

@@ -5,7 +5,7 @@ package=build/armv7-release/velo-tv_armv7.vpkg
 test -s "$package"
 vega exec vpt validate "$package"
 info=$(vega exec vpt info --json "$package")
-printf '%s\n' "$info" | jq -e '.id == "org.velo.tv" and .title == "VELO" and .version == "0.1.0" and .build_number == 1'
+printf '%s\n' "$info" | jq -e '.id == "org.velo.tv" and .title == "VELO" and .version == "0.1.1" and .build_number == 2'
 contents=$(vega exec vpt show-contents "$package")
 for entry in bundle/index.hermes.bundle meta-info/signature/digest.json.sig manifest.toml; do
   grep -Fxq "$entry" <<< "$contents"

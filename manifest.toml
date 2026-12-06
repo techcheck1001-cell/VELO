@@ -2,9 +2,9 @@ schema-version = 1
 
 [package]
 title = "VELO"
-version = "0.1.0"
+version = "0.1.1"
 # Floor so local builds pass vpt validate; pass an increasing --build-number for every Appstore upload.
-build-number = 1
+build-number = 2
 id = "org.velo.tv"
 
 [os.version]
