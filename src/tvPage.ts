@@ -6,7 +6,9 @@ export const tvPage = `
   const notify = (action) => window.ReactNativeWebView?.postMessage(action);
   const style = document.createElement('style');
   style.textContent = ':focus-visible { outline: 4px solid #ffde75 !important; outline-offset: -4px !important; }';
-  document.documentElement.appendChild(style);
+  const installFocusStyle = () => document.documentElement.appendChild(style);
+  if (document.documentElement) installFocusStyle();
+  else document.addEventListener('DOMContentLoaded', installFocusStyle, { once: true });
   const controls = 'a[href],button,input,textarea,select,[tabindex]';
   const editing = (node) => node?.matches('input,textarea,select,[contenteditable=true]');
   window.addEventListener('keydown', (event) => {

@@ -6,6 +6,7 @@ import { tvPage } from '../../src/tvPage.ts';
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  page.on('pageerror', error => console.log('Page error:', error.message));
   await page.addInitScript(`
     window.veloMessages = [];
     window.ReactNativeWebView = { postMessage: message => window.veloMessages.push(message) };
@@ -26,13 +27,13 @@ try {
   console.log('Initial route', new URL(page.url()).hash);
   await page.keyboard.press('ArrowDown');
   const first = await focus();
+  console.log('Initial directional focus', first);
   assert.notEqual(first.tag, 'BODY', 'The first direction should focus a control');
   assert.equal(first.outline, '4px', 'The focused control should have the VELO outline');
-  console.log('Initial directional focus', first);
   await page.keyboard.press('ArrowRight');
   const next = await focus();
-  assert.notDeepEqual(next, first, 'Right should move focus to another control');
   console.log('Focus after Right', next);
+  assert.notDeepEqual(next, first, 'Right should move focus to another control');
   await page.keyboard.press('ArrowLeft');
   assert.deepEqual(await focus(), first, 'Left should return to the first control');
   await page.keyboard.press('Escape');
