@@ -42,8 +42,16 @@ try {
   const next = await focus();
   console.log('Focus after Right', next);
   if (!/search/i.test(next.label)) {
-    console.log('Focused markup', await page.evaluate(() => document.activeElement.outerHTML.slice(0, 600)));
-    console.log('Visible page', (await page.locator('body').innerText()).slice(0, 600));
+    console.log('Control geometry', await page.evaluate(() => {
+      const visible = [...document.querySelectorAll('a[href],button,input,[tabindex]')]
+        .filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0);
+      return visible.slice(0, 28).map(element => {
+        const rect = element.getBoundingClientRect();
+        return { tag: element.tagName, label: (element.title || element.innerText || '').trim().slice(0, 60),
+          focused: element === document.activeElement, x: Math.round(rect.x), y: Math.round(rect.y),
+          width: Math.round(rect.width), height: Math.round(rect.height), opacity: getComputedStyle(element).opacity };
+      });
+    }));
   }
   assert.match(next.label, /search/i, 'Right should focus Search');
   assert.equal(next.outline, '4px');
