@@ -1,0 +1,20 @@
+name: Hosted trailer in desktop Chrome
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+      - name: Exercise the app's hosted trailer link
+        run: |
+          npm install --prefix test/browser --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
+          node --experimental-strip-types test/browser/hosted-playback.mjs
