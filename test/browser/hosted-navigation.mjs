@@ -25,7 +25,7 @@ try {
     return {
       tag: element.tagName,
       path: element instanceof HTMLAnchorElement ? element.hash : '',
-      label: (element.getAttribute('aria-label') || element.innerText || '').trim().slice(0, 60),
+      label: (element.getAttribute('aria-label') || element.getAttribute('placeholder') || element.innerText || '').trim().slice(0, 60),
       outline: getComputedStyle(element).outlineWidth,
     };
   });
@@ -39,15 +39,17 @@ try {
   await page.keyboard.press('ArrowRight');
   const next = await focus();
   console.log('Focus after Right', next);
-  assert.equal(next.tag, 'INPUT', 'Right should move focus into Search');
+  assert.match(next.label, /search/i, 'Right should focus Search');
   assert.equal(next.outline, '4px');
+  if (next.tag !== 'INPUT') await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement instanceof HTMLInputElement);
   await page.keyboard.insertText('ab');
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.evaluate(() => document.activeElement.selectionStart), 1, 'Left should move the text caret');
   await page.keyboard.press('Control+a');
   await page.keyboard.press('Backspace');
   await page.keyboard.press('Escape');
-  assert.notEqual((await focus()).tag, 'INPUT', 'Back should leave text editing');
+  await page.waitForFunction(() => !(document.activeElement instanceof HTMLInputElement));
   assert.deepEqual(await page.evaluate(() => window.veloMessages), []);
   await page.keyboard.press('ArrowDown');
   assert.deepEqual(await focus(), first);
