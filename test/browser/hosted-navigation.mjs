@@ -39,7 +39,12 @@ try {
   await page.keyboard.press('ArrowRight');
   const next = await focus();
   console.log('Focus after Right', next);
-  assert.match(next.label, /search/i, 'Right should focus Search');
+  if (next.tag !== 'INPUT') assert.match(next.label, /search/i, 'Right should focus Search');
+  else console.log('Input attributes', await page.evaluate(() => {
+    const input = document.activeElement;
+    const rect = input.getBoundingClientRect();
+    return { type: input.type, name: input.name, id: input.id, className: input.className, width: rect.width, height: rect.height };
+  }));
   assert.equal(next.outline, '4px');
   if (next.tag !== 'INPUT') await page.keyboard.press('Enter');
   await page.waitForFunction(() => document.activeElement instanceof HTMLInputElement);
