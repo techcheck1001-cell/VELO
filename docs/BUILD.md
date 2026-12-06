@@ -33,14 +33,15 @@ The first [hosted ARMv7 build](https://github.com/techcheck1001-cell/VELO/action
 
 The manual **Hosted trailer in desktop Chrome** workflow opens the same first-party player link as the VELO menu and injects the same TV navigation script. It starts with a fresh browser profile, checks video dimensions and duration, pauses, seeks and enters fullscreen. The workflow also injects the navigation script before the document exists and sends keyboard equivalents of the remote keys on the live home page. Both checks use desktop Chrome. [First successful run](https://github.com/techcheck1001-cell/VELO/actions/runs/47659978638)
 
-Amazon identifies Apple Silicon Macs for virtual WebView testing. The [aarch64 virtual-device package](../downloads/0.1.1/velo-tv_aarch64.vpkg) and [checksum](../downloads/0.1.1/SHA256SUMS-aarch64) are ready. To run it on an Apple Silicon Mac with the SDK and VVD installed, use the last two commands below with the downloaded package path. To rebuild first, select the Node version in .nvmrc and run the whole sequence. Once VELO appears, press Back at home, choose the Sintel trailer and exercise the controls in the test matrix. GitHub documents a nested-virtualization limitation on its hosted arm64 macOS runners. [Amazon VVD guide](https://developer.amazon.com/docs/vega/2.0/kvd-issues) · [Running Vega apps](https://developer.amazon.com/docs/vega/2.0/run-apps) · [GitHub runner limitations](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#limitations-for-arm64-macos-runners)
+## Apple Silicon virtual-device test
+
+On an Apple Silicon Mac with the Vega SDK and virtual device image installed, run the smoke test from the repository root. It checks host virtualization, validates the checksum of the published aarch64 package, starts or reuses the virtual device, installs VELO and checks that it remains running after ten seconds. [aarch64 package](../downloads/0.1.1/velo-tv_aarch64.vpkg) · [Checksum](../downloads/0.1.1/SHA256SUMS-aarch64) · [Amazon VVD guide](https://developer.amazon.com/docs/vega/2.0/run-apps)
 
 ```sh
 source ~/vega/env
-vega project install --fix
-npm ci
-vega project doctor
-./node_modules/.bin/react-native build-vega --build-type Release --target aarch64
-vega virtual-device start
-vega run-app build/aarch64-release/velo-tv_aarch64.vpkg org.velo.tv.main -d VirtualDevice
+bash scripts/test-virtual-device.sh
 ```
+
+The script leaves the virtual device open. Confirm that the WebView displays Stremio, use the emulator’s arrow keys, Enter and Back, then select **Play Sintel test trailer** from the VELO menu. Record the rendered page and playback in the [test matrix](TEST_PLAN.md).
+
+The `--check-host` option runs only the host preflight. The standard GitHub `macos-15` runner reported `Darwin arm64` and unavailable hypervisor support, which prevents the VVD from booting. [Preflight log](https://github.com/techcheck1001-cell/VELO/actions/runs/47662146610) · [GitHub runner limitations](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#limitations-for-arm64-macos-runners)
