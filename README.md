@@ -5,6 +5,7 @@ VELO is an experimental React Native for Vega wrapper for hosted Stremio Web, bu
 - [Download the ARMv7 test package](https://raw.githubusercontent.com/techcheck1001-cell/VELO/main/downloads/0.1.1/velo-tv_armv7.vpkg) · [SHA-256 checksum](downloads/0.1.1/SHA256SUMS)
 - [Build and CI](docs/BUILD.md)
 - [Developer Mode and installation](docs/INSTALLATION.md)
+- [Access for the remaining tests](docs/TEST_ACCESS.md)
 - [Test matrix and physical-device checklist](docs/TEST_PLAN.md)
 - [Build status and development ledger](docs/STATUS.md)
 - [Known issues](docs/KNOWN_ISSUES.md)
