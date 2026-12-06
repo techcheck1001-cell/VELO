@@ -18,3 +18,5 @@ jobs:
         run: |
           npm install --prefix test/browser --no-audit --no-fund --ignore-scripts playwright-core@1.55.1
           node --experimental-strip-types test/browser/hosted-playback.mjs
+      - name: Exercise remote-style focus on Stremio Web
+        run: node --experimental-strip-types test/browser/hosted-navigation.mjs
