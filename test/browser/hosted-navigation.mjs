@@ -39,15 +39,13 @@ try {
   await page.keyboard.press('ArrowRight');
   const next = await focus();
   console.log('Focus after Right', next);
-  if (next.tag !== 'INPUT') assert.match(next.label, /search/i, 'Right should focus Search');
-  else console.log('Input attributes', await page.evaluate(() => {
-    const input = document.activeElement;
-    const rect = input.getBoundingClientRect();
-    return { type: input.type, name: input.name, id: input.id, className: input.className, width: rect.width, height: rect.height };
-  }));
+  assert.match(next.label, /search/i, 'Right should focus Search');
   assert.equal(next.outline, '4px');
   if (next.tag !== 'INPUT') await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.activeElement instanceof HTMLInputElement);
+  await page.waitForFunction(() => {
+    const element = document.activeElement;
+    return element instanceof HTMLInputElement && element.selectionStart !== null;
+  });
   await page.keyboard.insertText('ab');
   await page.keyboard.press('ArrowLeft');
   assert.equal(await page.evaluate(() => document.activeElement.selectionStart), 1, 'Left should move the text caret');
@@ -56,6 +54,10 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !(document.activeElement instanceof HTMLInputElement));
   assert.deepEqual(await page.evaluate(() => window.veloMessages), []);
+  if (!['', '#/'].includes(new URL(page.url()).hash)) {
+    await page.keyboard.press('Escape');
+    await page.waitForURL(url => ['', '#/'].includes(url.hash));
+  }
   await page.keyboard.press('ArrowDown');
   assert.deepEqual(await focus(), first);
   await page.keyboard.press('Enter');

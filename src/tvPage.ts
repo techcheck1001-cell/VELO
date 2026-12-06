@@ -35,7 +35,8 @@ export const tvPage = `
     for (const node of scope.querySelectorAll(controls)) {
       if (node === current || node.tabIndex < 0 || node.closest('[inert],[hidden],[aria-hidden=true],[aria-disabled=true]') || node.disabled) continue;
       const box = node.getBoundingClientRect();
-      if (!box.width || !box.height || getComputedStyle(node).visibility !== 'visible') continue;
+      const nodeStyle = getComputedStyle(node);
+      if (!box.width || !box.height || nodeStyle.visibility !== 'visible' || nodeStyle.opacity === '0') continue;
       const x = box.left + box.width/2, y = box.top + box.height/2;
       if (!origin && (y < 0 || y > innerHeight || x < 0 || x > innerWidth)) continue;
       const dx = origin ? x - rect.left - rect.width/2 : x;
